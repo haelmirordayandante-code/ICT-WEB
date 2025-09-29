@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🐱 Hello Kitty Pomodoro & To-Do with YouTube Embed 🐱</title>
+<!-- Google Fonts for a playful, friendly style -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Comic+Neue&display=swap" rel="stylesheet" />
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+  /* Reset and base styles */
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Comic Neue', cursive;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0;
+    color: #222;
+    line-height: 1.4;
+    transition: background-color 0.5s, color 0.5s;
+  }
+
+  /* Dark and Light themes */
+  body.light-mode {
+    background-color: #f0f0f0;
+    color: #222;
+  }
+  body.dark-mode {
+    background-color: #222;
+    color: #f0f0f0;
+  }
+
+  /* Header styling */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(to right, #ffe6f0, #ffe0f0);
+    border-bottom: 4px solid #ff69b4;
+    position: relative;
+    font-family: 'Pacifico', cursive;
+  }
+
+  .header h1 {
+    font-size: 2.5em;
+    margin: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .header h1 i {
+    margin-right: 15px;
+    font-size: 2em;
+  }
+
+  /* Mode toggle button styling */
+  #modeToggle {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    padding: 8px 16px;
+    background-color: #ff69b4;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Comic Neue', cursive;
+    font-weight: bold;
+    color: #fff;
+    transition: background-color 0.3s;
+  }
+  #modeToggle:hover {
+    background-color: #ff3399;
+  }
+
+  /* Main container for content */
+  .main-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* Sections styling */
+  section {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 20px;
+    margin-bottom: 30px;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  /* Timer section */
+#timerSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#timerDisplay {
+  font-size: 4em;
+  font-family: 'Pacifico', cursive;
+  margin: 20px 0;
+  padding: 10px 20px;
+  border-radius: 15px;
+  background-color: #ffe6f0;
+  color: #ff69b4;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+#timerControls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+button.control-btn {
+  padding: 12px 24px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  background-color: #ff69b4;
+  color: #fff;
+  transition: background-color 0.3s, transform 0.2s;
+}
+button.control-btn:hover {
+  background-color: #ff3399;
+  transform: scale(1.05);
+}
+
+/* Duration Adjustment */
+#durationAdjustments {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+.duration-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.duration-control input {
+  width: 60px;
+  padding: 8px;
+  font-size: 1.2em;
+  border-radius: 10px;
+  border: 2px solid #ff69b4;
+  text-align: center;
+}
+.duration-control label {
+  margin-top: 10px;
+  font-weight: bold;
+  font-family: 'Comic Neue', cursive;
+}
+
+/* YouTube embed section */
+#youtubeSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#youtubeInputContainer {
+  display: flex;
+  gap: 10px;
+  width: 85%;
+  max-width: 700px;
+}
+#youtubeUrlInput {
+  flex: 1;
+  padding: 10px;
+  font-size: 1em;
+  border-radius: 10px;
+  border: 2px solid #ff69b4;
+}
+#loadVideoBtn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background-color: #ff69b4;
+  color: #fff;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+#loadVideoBtn:hover {
+  background-color: #ff3399;
+}
+
+#videoPreviewContainer {
+  margin-top: 15px;
+  width: 100%;
+  max-width: 700px;
+  border: 2px solid #ff69b4;
+  border-radius: 10px;
+  padding: 10px;
+  background: #ffe6f0;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+#videoPreviewContainer:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+#videoThumbnail {
+  width: 100%;
+  border-radius: 10px;
+}
+#videoTitle {
+  margin-top: 8px;
+  font-weight: bold;
+  font-family: 'Pacifico', cursive;
+  font-size: 1.2em;
+  text-align: center;
+}
+
+/* Video embed area */
+#videoEmbedArea {
+  margin-top: 15px;
+  width: 100%;
+  max-width: 700px;
+  aspect-ratio: 16/9;
+  display: none;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#videoEmbed {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 10px;
+}
+
+/* Notification sound upload */
+#soundUploadSection {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#soundUploadInput {
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid #ff69b4;
+}
+
+/* To-Do List styling */
+#todoContainer {
+  max-width: 600px;
+  margin: 0 auto;
+}
+#todoHeader {
+  text-align: center;
+  font-size: 2em;
+  margin-bottom: 15px;
+  font-family: 'Pacifico', cursive;
+}
+#todoInputSection {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+#todoInput {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid #ff69b4;
+  font-size: 1em;
+}
+#addTodoBtn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background-color: #ff69b4;
+  color: #fff;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+#addTodoBtn:hover {
+  background-color: #ff3399;
+}
+#todoList {
+  list-style: none;
+  padding: 0;
+}
+#todoList li {
+  background-color: #ffe6f0;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.3s, text-decoration 0.3s;
+}
+#todoList li.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.taskText {
+  flex: 1;
+  margin-left: 10px;
+}
+
+/* Add more decorative styles or animations as desired */
+
+</style>
+</head>
+<body class="light-mode">
+
+<!-- Header with theme toggle -->
+<div class="header">
+  <h1><i class="fas fa-cat"></i>🐱 Hello Kitty Pomodoro & To-Do 🐱</h1>
+  <button id="modeToggle">Switch to Dark Mode</button>
+</div>
+
+<div class="main-container">
+
+  <!-- Timer Section -->
+  <section id="timerSection">
+    <h2><i class="fas fa-clock"></i> Timer</h2>
+    <div id="timerDisplay">25:00</div>
+    <div id="timerControls">
+      <button class="control-btn" id="startBtn"><i class="fas fa-play"></i> Start</button>
+      <button class="control-btn" id="pauseBtn"><i class="fas fa-pause"></i> Pause</button>
+      <button class="control-btn" id="resetBtn"><i class="fas fa-redo"></i> Reset</button>
+    </div>
+    <div id="durationAdjustments">
+      <div class="duration-control">
+        <label for="workDuration">Work (min)</label>
+        <input type="number" id="workDuration" min="1" max="120" value="25" />
+      </div>
+      <div class="duration-control">
+        <label for="breakDuration">Break (min)</label>
+        <input type="number" id="breakDuration" min="1" max="60" value="5" />
+      </div>
+    </div>
+  </section>
+
+  <!-- YouTube Video Embed Section -->
+  <section id="youtubeSection">
+    <h2><i class="fab fa-youtube"></i> YouTube Embed</h2>
+    <div id="youtubeInputContainer">
+      <input type="text" id="youtubeUrlInput" placeholder="Enter YouTube URL" />
+      <button id="loadVideoBtn"><i class="fas fa-upload"></i> Load Video</button>
+    </div>
+    <!-- Preview Container -->
+    <div id="videoPreviewContainer" style="display:none;">
+      <img id="videoThumbnail" src="" alt="Video Thumbnail" />
+      <div id="videoTitle"></div>
+    </div>
+    <!-- Embed Video -->
+    <div id="videoEmbedArea" style="display:none;">
+      <iframe id="videoEmbed" src="" frameborder="0" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <!-- Music Section -->
+  <section id="musicSection">
+    <h2><i class="fas fa-music"></i> Music Player</h2>
+    <div id="musicInputContainer">
+      <input type="text" id="musicUrlInput" placeholder="Enter direct MP3 URL" />
+      <button id="loadMusicBtn"><i class="fas fa-upload"></i> Load MP3</button>
+    </div>
+    <div id="musicControlsContainer">
+      <audio id="musicPlayer" controls></audio>
+    </div>
+    <div id="soundUploadSection" style="margin-top:15px;">
+      <h3><i class="fas fa-file-upload"></i> Upload Notification Sound</h3>
+      <input type="file" id="soundUploadInput" accept="audio/*" />
+    </div>
+  </section>
+
+  <!-- To-Do List Section -->
+  <section id="todoContainer">
+    <h2 id="todoHeader"><i class="fas fa-clipboard-list"></i> To-Do List</h2>
+    <div id="todoInputSection">
+      <input type="text" id="todoInput" placeholder="Add new task" />
+      <button id="addTodoBtn"><i class="fas fa-plus"></i> Add</button>
+    </div>
+    <ul id="todoList"></ul>
+  </section>
+
+</div>
+
+<!-- Scripts -->
+<script>
+  // ================== Theme toggle logic ==================
+  const modeToggleBtn = document.getElementById('modeToggle');
+  modeToggleBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    document.body.classList.toggle('light-mode');
+    modeToggleBtn.textContent = document.body.classList.contains('dark-mode') ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+  });
+
+  // ================== Timer class ==================
+  class PomodoroTimer {
+    constructor(display, startBtn, pauseBtn, resetBtn, workInput, breakInput) {
+      this.display = display;
+      this.startBtn = startBtn;
+      this.pauseBtn = pauseBtn;
+      this.resetBtn = resetBtn;
+      this.workInput = workInput;
+      this.breakInput = breakInput;
+      this.isRunning = false;
+      this.isWorkSession = true;
+      this.timerInterval = null;
+      this.defaultWorkMinutes = parseInt(workInput.value);
+      this.defaultBreakMinutes = parseInt(breakInput.value);
+      this.secondsRemaining = this.defaultWorkMinutes * 60;
+
+      this.setup();
+    }
+
+    setup() {
+      // Bind button events
+      this.startBtn.addEventListener('click', () => this.start());
+      this.pauseBtn.addEventListener('click', () => this.pause());
+      this.resetBtn.addEventListener('click', () => this.reset());
+      this.workInput.addEventListener('change', () => {
+        if (this.isWorkSession && !this.isRunning) {
+          this.secondsRemaining = parseInt(this.workInput.value) * 60;
+          this.updateDisplay();
+        }
+      });
+      this.breakInput.addEventListener('change', () => {
+        if (!this.isWorkSession && !this.isRunning) {
+          this.secondsRemaining = parseInt(this.breakInput.value) * 60;
+          this.updateDisplay();
+        }
+      });
+    }
+
+    start() {
+      if (this.isRunning) return;
+      this.isRunning = true;
+      this.timerInterval = setInterval(() => {
+        if (this.secondsRemaining > 0) {
+          this.secondsRemaining--;
+          this.updateDisplay();
+        } else {
+          clearInterval(this.timerInterval);
+          this.isRunning = false;
+          // Switch session
+          if (this.isWorkSession) {
+            alert('Work session complete! Time for a break.');
+            playNotificationSound();
+            this.isWorkSession = false;
+            this.secondsRemaining = parseInt(this.breakInput.value) * 60;
+          } else {
+            alert('Break over! Back to work.');
+            playNotificationSound();
+            this.isWorkSession = true;
+            this.secondsRemaining = parseInt(this.workInput.value) * 60;
+          }
+          this.updateDisplay();
+        }
+      }, 1000);
+    }
+
+    pause() {
+      clearInterval(this.timerInterval);
+      this.isRunning = false;
+    }
+
+    reset() {
+      clearInterval(this.timerInterval);
+      this.isRunning = false;
+      if (this.isWorkSession) {
+        this.secondsRemaining = parseInt(this.workInput.value) * 60;
+      } else {
+        this.secondsRemaining = parseInt(this.breakInput.value) * 60;
+      }
+      this.updateDisplay();
+    }
+
+    updateDisplay() {
+      const minutes = Math.floor(this.secondsRemaining / 60);
+      const seconds = this.secondsRemaining % 60;
+      this.display.textContent = `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+    }
+  }
+
+  // ================== Initialize timer ==================
+  const timerDisplay = document.getElementById('timerDisplay');
+  const startBtn = document.getElementById('startBtn');
+  const pauseBtn = document.getElementById('pauseBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const workDurationInput = document.getElementById('workDuration');
+  const breakDurationInput = document.getElementById('breakDuration');
+
+  const pomodoro = new PomodoroTimer(timerDisplay, startBtn, pauseBtn, resetBtn, workDurationInput, breakDurationInput);
+
+  // ================== YouTube embed logic ==================
+  const youtubeUrlInput = document.getElementById('youtubeUrlInput');
+  const loadVideoBtn = document.getElementById('loadVideoBtn');
+  const videoPreviewContainer = document.getElementById('videoPreviewContainer');
+  const videoThumbnail = document.getElementById('videoThumbnail');
+  const videoTitle = document.getElementById('videoTitle');
+  const videoEmbedArea = document.getElementById('videoEmbedArea');
+  const videoEmbed = document.getElementById('videoEmbed');
+
+  let currentVideoId = '';
+
+  // Function to extract YouTube video ID from URL
+  function getYouTubeID(url) {
+    const regex = /(?:youtube\.com\/(?:[^\/\s]+\/\S+\/|(?:v|embed)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+    const match = url.match(regex);
+    return match ? match[1] : null;
+  }
+
+  // Function to generate thumbnail URL
+  function getThumbnailUrl(videoId) {
+    return `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+  }
+
+  // Load video preview
+  loadVideoBtn.addEventListener('click', () => {
+    const url = youtubeUrlInput.value.trim();
+    const videoId = getYouTubeID(url);
+    if (videoId) {
+      currentVideoId = videoId;
+      const thumbnailUrl = getThumbnailUrl(videoId);
+      // Fetch video title using YouTube API or fallback
+      fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet&id=${videoId}&key=YOUR_API_KEY`)
+        .then(res => res.json())
+        .then(data => {
+          if (data.items && data.items.length > 0) {
+            videoTitle.textContent = data.items[0].snippet.title;
+          } else {
+            videoTitle.textContent = 'Video';
+          }
+        })
+        .catch(() => {
+          // fallback
+          videoTitle.textContent = 'Video';
+        });
+      // Show preview
+      videoThumbnail.src = thumbnailUrl;
+      videoPreviewContainer.style.display = 'block';
+      document.getElementById('videoEmbedArea').style.display = 'none';
+    } else {
+      alert('Invalid YouTube URL');
+    }
+  });
+
+  // When clicking preview, embed video
+  videoPreviewContainer.addEventListener('click', () => {
+    if (currentVideoId) {
+      videoEmbed.src = `https://www.youtube.com/embed/${currentVideoId}?autoplay=1`;
+      document.getElementById('videoEmbedArea').style.display = 'block';
+    }
+  });
+
+  // ================== Music Player logic ==================
+  const musicUrlInput = document.getElementById('musicUrlInput');
+  const loadMusicBtn = document.getElementById('loadMusicBtn');
+  const musicPlayer = document.getElementById('musicPlayer');
+
+  loadMusicBtn.addEventListener('click', () => {
+    const url = musicUrlInput.value.trim();
+    if (!url) {
+      alert('Please enter a valid URL.');
+      return;
+    }
+    if (url.endsWith('.mp3') || url.startsWith('http')) {
+      musicPlayer.src = url;
+      musicPlayer.load();
+      musicPlayer.play();
+    } else {
+      alert('Please enter a direct MP3 URL');
+    }
+  });
+
+  // Load saved music URL from local storage
+  const savedMusicUrl = localStorage.getItem('musicUrl');
+  if (savedMusicUrl) {
+    musicUrlInput.value = savedMusicUrl;
+    musicPlayer.src = savedMusicUrl;
+  }
+
+  // Save music URL on change
+  musicUrlInput.addEventListener('change', () => {
+    localStorage.setItem('musicUrl', musicUrlInput.value.trim());
+  });
+
+  // ================== Notification sound upload ==================
+  const soundUploadInput = document.getElementById('soundUploadInput');
+  soundUploadInput.addEventListener('change', () => {
+    const file = soundUploadInput.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        localStorage.setItem('notificationSound', e.target.result);
+        alert('Notification sound uploaded and saved!');
+      }
+      reader.readAsDataURL(file);
+    }
+  });
+
+  function playNotificationSound() {
+    const soundDataUrl = localStorage.getItem('notificationSound');
+    if (soundDataUrl) {
+      const audio = new Audio(soundDataUrl);
+      audio.play();
+    }
+  }
+
+  // ================== To-Do list ==================
+  const todoInput = document.getElementById('todoInput');
+  const addTodoBtn = document.getElementById('addTodoBtn');
+  const todoList = document.getElementById('todoList');
+
+  let todos = JSON.parse(localStorage.getItem('todos')) || [];
+
+  function saveTodos() {
+    localStorage.setItem('todos', JSON.stringify(todos));
+  }
+
+  function renderTodos() {
+    todoList.innerHTML = '';
+    todos.forEach((todo, index) => {
+      const li = document.createElement('li');
+      li.className = todo.completed ? 'completed' : '';
+
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = todo.completed;
+      checkbox.addEventListener('change', () => {
+        todos[index].completed = checkbox.checked;
+        saveTodos();
+        renderTodos();
+      });
+
+      const span = document.createElement('span');
+      span.className = 'taskText';
+      span.textContent = todo.text;
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
+      deleteBtn.style.background = 'none';
+      deleteBtn.style.border = 'none';
+      deleteBtn.style.cursor = 'pointer';
+      deleteBtn.style.color = '#ff69b4';
+      deleteBtn.title = 'Delete task';
+      deleteBtn.addEventListener('click', () => {
+        todos.splice(index, 1);
+        saveTodos();
+        renderTodos();
+      });
+
+      li.appendChild(checkbox);
+      li.appendChild(span);
+      li.appendChild(deleteBtn);
+      todoList.appendChild(li);
+    });
+  }
+
+  // Add new task
+  document.getElementById('addTodoBtn').addEventListener('click', () => {
+    const taskText = todoInput.value.trim();
+    if (taskText) {
+      todos.push({ text: taskText, completed: false });
+      saveTodos();
+      renderTodos();
+      todoInput.value = '';
+    }
+  });
+
+  // Handle Enter key
+  todoInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      document.getElementById('addTodoBtn').click();
+    }
+  });
+
+  renderTodos();
+
+  // ================== Additional features ==================
+
+</script>
+</body>
+</html>
